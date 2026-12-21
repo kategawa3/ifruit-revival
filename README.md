@@ -25,7 +25,7 @@ The PC program finds the game's data by a signature instead of fixed addresses, 
 ## Installation
 
 Download `iFruitRevival-<version>.zip` from the
-[Releases](https://github.com/IIIzaninIII/ifruit-revival/releases) page, unzip it somewhere you can
+[Releases](https://github.com/IIIzaninIII/ifruit-revival/releases) or the Actions page, unzip it somewhere you can
 write to (not Program Files) and run `iFruitRevival.exe`. The server and the link to the game start as
 soon as the window opens; keep it open while you play, and allow it through the Windows firewall on
 private networks.
