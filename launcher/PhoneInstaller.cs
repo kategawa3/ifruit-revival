@@ -18,8 +18,8 @@ namespace IFruitRevival.Launcher
     public static class PhoneInstaller
     {
         const string Pkg = ApkBuilder.Package;
-        const string ObbDir = "/sdcard/Android/obb/" + Pkg;
-        const string FilesDir = "/sdcard/Android/data/" + Pkg + "/files";
+        const string ObbDir = "/storage/emulated/0/Android/obb" + Pkg;
+        const string FilesDir = "/storage/emulated/0/Android/data" + Pkg + "/files";
 
         static string Adb => Tools.AdbExe() ?? throw new InvalidOperationException("adb was not found.");
 
