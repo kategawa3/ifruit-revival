@@ -14,7 +14,7 @@ user's own copy.
 | `com/rockstargames/hal/andHttp.log`, `PresenceConnection.pLog` | empty stubs now log to logcat (tag `IFruitRevival`) |
 | `com/rockstargames/hal/andFile` | expected `patch.145` size 170282 → 192 (the placeholder we have) |
 | `com/rockstargames/ifruit/StartupActivity` | storage-permission result forced to "granted" |
-| `AndroidManifest.xml`, `res/values*/styles.xml` | `usesCleartextTraffic`, `debuggable`, `allowNativeHeapPointerTagging=false`; main screen may draw beside the camera cut-out |
+| `AndroidManifest.xml`, `res/values*/styles.xml` | `usesCleartextTraffic`, `debuggable`, `allowNativeHeapPointerTagging=false`, Android 16 `pageSizeCompat=enabled` for the 4 KB-aligned Rockstar library; main screen may draw beside the camera cut-out |
 | `com/rockstargames/hal/andLabel` | auto-sized labels measure the advance width (`measureText`), not the ink bounds |
 | `com/rockstargames/hal/andLabel$andLabelImpl` | `onDraw` calls `LabelFit.fit` and redraws when it changed the scale |
 | `lib/arm64-v8a/libifruit.so` | see [`launcher/NativePatches.cs`](../launcher/NativePatches.cs): only `hal::PasswordInput` is never destroyed (Android 17 Scudo double free on login); skip Rockstar `kill_switch` sunset dialog; our own cloud config key; Portuguese plate counter text; PC players use the default images; Chop's yard picked from `chopSafeHouse` (Forum Drive garden at 0, as in 1.10) |
@@ -24,6 +24,10 @@ user's own copy.
 An earlier build made every native object's Release never destroy it. That stopped the login crash
 but left the old yard's objects alive after each minigame (Chop walked off, poop, ball, food and water
 stopped working); only the password field is exempt now.
+
+The original Rockstar `libifruit.so` has 4 KB-aligned ELF LOAD segments and its source is unavailable.
+The build enables Android 16's 16 KB page-size compatibility mode so the app can load on 16 KB devices;
+this does not convert the library to 16 KB ELF alignment.
 
 The app is re-signed with a local key (`ifruit-revival.keystore` next to the launcher, created on the first build;
 keep it, or later builds cannot be installed over the first one).

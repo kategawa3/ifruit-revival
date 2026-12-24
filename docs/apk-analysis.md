@@ -189,8 +189,10 @@ Check the phone first: `adb shell getprop ro.product.cpu.abilist` and `adb shell
 * `StartupActivity` asks for `WRITE_EXTERNAL_STORAGE` and quits if denied. On recent Android the
   grant is unreliable; patching that check out is cheap (reading the app's own OBB dir needs no
   permission).
-* `libifruit.so` LOAD segments are **4 KB-aligned**. On a 16 KB-page device it relies on the OS's
-  page-size compat mode. Check with `adb shell getconf PAGE_SIZE`.
+* `libifruit.so` LOAD segments are **4 KB-aligned**. Its source is unavailable, so the launcher opts
+  into Android 16's 16 KB page-size compatibility mode with `android:pageSizeCompat="enabled"`;
+  this is a runtime compatibility workaround, not 16 KB ELF alignment. Check the device with
+  `adb shell getconf PAGE_SIZE`.
 * Cleartext HTTP: the bundled Apache client uses raw sockets, but adding
   `android:usesCleartextTraffic="true"` on re-sign is free insurance.
 * Setting `android:debuggable="true"` allows `adb shell run-as` (logs, writing `usercfg.json`).
@@ -224,7 +226,7 @@ DNS + own-CA setup needs a trusted system CA (root on Android 14+) plus a re-sig
 | Wrong OBB gets deleted by the app | Data loss | Keep a copy; verify sizes before pushing |
 | Protocol details inferred from strings | Iteration on the server | Logging patch first, then implement routes from real traffic |
 | Unconfirmed body hashing/signing (MD5/SHA-1 refs) | Server may need to accept/ignore extra fields | Observe in logs; we control the server, so no validation is needed |
-| 16 KB page size | `.so` may not load | Check `PAGE_SIZE`; compat mode on Android 16+ |
+| 16 KB page size | `.so` may not load | The rebuilt APK enables Android 16 page-size compatibility mode; the original `.so` remains 4 KB-aligned |
 | Storage permission dialog | App quits at start | Smali patch in `StartupActivity` |
 | Old Facebook SDK / Apache client on Android 17 | Crashes on some paths | Bundled copies; avoid Facebook features |
 | Legal | – | Personal use only; never redistribute the APK/OBB or decompiled output |

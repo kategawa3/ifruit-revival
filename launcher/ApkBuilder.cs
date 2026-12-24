@@ -72,11 +72,12 @@ namespace IFruitRevival.Launcher
             ("smali/com/rockstargames/ifruit/StartupActivity.smali",
              "invoke-static {p0, p1}, Landroid/support/v4/content/ContextCompat;->checkSelfPermission(Landroid/content/Context;Ljava/lang/String;)I\n\n    move-result v0\n",
              "invoke-static {p0, p1}, Landroid/support/v4/content/ContextCompat;->checkSelfPermission(Landroid/content/Context;Ljava/lang/String;)I\n\n    move-result v0\n\n    const/4 v0, 0x0\n"),
-            // 5. Manifest: cleartext HTTP, run-as (used to copy the OBB and write server.txt), and no heap
-            //    pointer tagging (Android 12+ MTE/TBI breaks this 2019 .so's refcounted views).
+            // 5. Manifest: cleartext HTTP, run-as (used to copy the OBB and write server.txt), no heap
+            //    pointer tagging (Android 12+ MTE/TBI breaks this 2019 .so's refcounted views), and
+            //    Android 16's 16 KB page-size compatibility mode for Rockstar's prebuilt 4 KB-aligned .so.
             ("AndroidManifest.xml",
              "<application android:allowBackup=\"true\"",
-             "<application android:usesCleartextTraffic=\"true\" android:debuggable=\"true\" " +
+             "<application android:usesCleartextTraffic=\"true\" android:debuggable=\"true\" android:pageSizeCompat=\"enabled\" " +
              "android:allowNativeHeapPointerTagging=\"false\" android:allowBackup=\"true\""),
             // 6. Auto-sized labels measured their width from the glyph ink bounds, narrower than the advance
             //    width the TextView draws: the last letter was cut ("PESO" showed as "PESC").
