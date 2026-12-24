@@ -56,14 +56,13 @@ What `--install` does by hand (USB debugging on; `run-as` works because the buil
 adb install -r output/ifruit-revival.apk
 adb shell "run-as com.rockstargames.ifruit mkdir -p /sdcard/Android/obb/com.rockstargames.ifruit"
 adb push output/main.145.com.rockstargames.ifruit.obb output/patch.145.com.rockstargames.ifruit.obb /sdcard/Android/obb/com.rockstargames.ifruit/
-adb shell "run-as com.rockstargames.ifruit sh -c 'chmod 666 /sdcard/Android/obb/com.rockstargames.ifruit/*'"
 adb shell "run-as com.rockstargames.ifruit sh -c 'mkdir -p /sdcard/Android/data/com.rockstargames.ifruit/files && echo http://192.168.15.100:8765 > /sdcard/Android/data/com.rockstargames.ifruit/files/server.txt'"
 ```
 
 On Android 11+ the OBB folder must be created by the app itself (`run-as`): created as `shell`, the
-files are unreadable and the app deletes or ignores them. On Android 17 the `chmod` may print
-"Operation not permitted"; the pushed files are already readable, so it can be ignored. When the
-phone has a copy signed with another key, `adb install -r` fails: uninstall it first.
+files are unreadable and the app deletes or ignores them. Do not `chmod` the pushed OBB files;
+Android may deny permission changes on emulated storage, and the pushed files are already readable.
+When the phone has a copy signed with another key, `adb install -r` fails: uninstall it first.
 
 ## Use
 

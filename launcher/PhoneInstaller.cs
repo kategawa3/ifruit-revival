@@ -89,8 +89,6 @@ namespace IFruitRevival.Launcher
                 var p = Tools.Run(Adb, s + "push " + Tools.Quote(Path.Combine(ApkBuilder.OutputDir, name)) + " " + ObbDir + "/", log, cancel, quiet: true);
                 if (p.Code != 0) throw new InvalidOperationException("Copying " + name + " failed:\n" + p.Output.Trim());
             }
-            Shell(d, "run-as " + Pkg + " sh -c 'chmod 666 " + ObbDir + "/*'", log, cancel);
-
             log("Pointing the app to " + serverUrl + " (server.txt)...");
             Shell(d, "run-as " + Pkg + " sh -c 'mkdir -p " + FilesDir + " && echo " + serverUrl + " > " + FilesDir + "/server.txt'", log, cancel);
             string check = Tools.Run(Adb, s + "shell cat " + FilesDir + "/server.txt", log, cancel, quiet: true).Output.Trim();
